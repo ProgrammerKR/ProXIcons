@@ -20,17 +20,17 @@ _High Quality, Modern, and Lightweight Open Source Icons_
 
 ### **ProXIcons** is a clean, developer-friendly iconset crafted for modern web, app, and design projects. With over 1500+ icons and a focus on performance, ProXIcons is your go-to icon library for any creative need.
 
-![ProXIcons Preview](preview.png)
+![Sample of the ProXIcons icon collection](preview.png)
 
 ## What's New in ProXIcons
 
 ### v1.4.4 (Latest Release)
 
-- Minor bug fixex for Performance & Readability
+- Minor bug fixes for performance and readability.
 - JavaScript Support: Full type definitions for better developer experience.
 - Performance Boost: Reduced bundle size by 15% with advanced SVG optimization.
 - Accessibility: Improved ARIA support for screen readers.
-- New Variants: Added outline and duotone styles.
+- See [Icon categories](#icon-categories) for the regular, solid and logo assets in the npm package.
 
 ### v1.4.3
 
@@ -49,173 +49,144 @@ _High Quality, Modern, and Lightweight Open Source Icons_
   
 ## Installation
 
-#### ProXIcons offers multiple ways to integrate into your project. Choose the method that suits your workflow!
+### Via CDN
+
+For a plain HTML page, put this stylesheet in the document's `<head>`.
+The stylesheet loads its own font files. No JavaScript is required.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/proxicons@1.4.4/css/proxicons.min.css">
+```
 
 ### Via npm
 
-```bash
-npm install proxicons --save
+```sh
+npm install proxicons@1.4.4
 ```
 
-Import the module:
+If your bundler supports CSS imports, load the stylesheet once in your app entry point.
 
-```javascript
-import 'proxicons';
+```js
+import 'proxicons/css/proxicons.min.css';
 ```
 
-### Via CDN
+### Manual download
 
-Include the stylesheet in your HTML <head>:
-
-````html
-<link href="https://cdn.jsdelivr.net/gh/ProgrammerKR/ProXIcons@main/css/proxicons.min.css" rel="stylesheet">
-````
-
-
-Or include the JavaScript for Web Components:
-
-````html
-<script src="https://cdn.jsdelivr.net/gh/proxicons@main/dist/proxicons.min.js"></script>
-````
-
-
-### Manual Download
-
-Download the latest release from GitHub Releases and include the files manually:
-
-`css/proxicons.min.css` for CSS-based icons.
-
-`proxicons.min.js` for Web Components.
-
+Copy both [css](css/) and [fonts](fonts/) into the same directory in your
+public assets. For example, link to `/icons/css/proxicons.min.css` and keep
+the fonts in `/icons/fonts/`. The stylesheet uses relative URLs.
 
 ## Usage
 
-ProXIcons is designed for flexibility, supporting both CSS classes and Web Components with extensive customization options.
+### Icon categories
 
-### Using via CSS
+Use two classes for each font icon. The first, `px`, selects the font.
+The second selects a glyph. Its name matches the SVG filename without `.svg`.
 
-1. Include the ProXIcons stylesheet (via CDN or local file):
+| Category | Example classes | SVG file |
+| --- | --- | --- |
+| [Regular](svg/regular/) | `px px-bulb` | [Light bulb](svg/regular/px-bulb.svg) |
+| [Solid](svg/solid/) | `px pxs-bulb` | [Filled light bulb](svg/solid/pxs-bulb.svg) |
+| [Logos](svg/logos/) | `px pxl-github` | [GitHub logo](svg/logos/pxl-github.svg) |
 
-````html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ProgrammerKR/ProXIcons@main/css/proxicons.min.css">
-````
+Browse the [sample gallery](https://codepen.io/Prog-Kanishk-Raj/pen/ByaXdmq).
+Check the corresponding folder before switching variants. Some icons appear in only one category.
 
-2. Add icons using the px, pxs, pxl classes:
-````html
-<!-- Regular icon -->
-<i class="px px-lightbulb"></i>
+### HTML and accessibility
 
-<!-- Solid icon -->
-<i class="pxs px-lightbulb"></i>
+When text already describes the icon, hide the decorative glyph from assistive
+technology. For an icon-only button, give the button an accessible name.
 
-<!-- Large brand icon -->
-<i class="pxl px-github"></i>
+```html
+<p><i class="px px-bulb" aria-hidden="true"></i> Tip: save your changes.</p>
+<a href="https://github.com/ProgrammerKR/ProXIcons">
+  <i class="px pxl-github" aria-hidden="true"></i> ProXIcons on GitHub
+</a>
+<button type="button" aria-label="Search">
+  <i class="px px-search" aria-hidden="true"></i>
+</button>
+```
 
-<!-- Outline icon -->
-<i class="pxo px-lightbulb"></i>
-````
+### Customization
 
-3. Customize with utility classes:
+Font icons inherit `color` and `font-size`. Set them on a class you control
+or use a size utility such as `px-lg` (3rem). Add `px-rotate-90` for a quarter
+turn or `px-spin` for continuous rotation. Include a text status and respect
+the user's motion preference.
 
-````html
-<i class="px px-lightbulb px-spin px-lg px-blue"></i>
-````
+```html
+<i class="px pxs-bulb idea" role="img" aria-label="Idea"></i>
+<span role="status">
+  <i class="px px-refresh px-spin" aria-hidden="true"></i> Updating
+</span>
+```
 
-### Using via Web Component
-
-Include the ProXIcons script:
-
-````html
-<script src="https://cdn.jsdelivr.net/gh/proxicons@main/dist/proxicons.min.js"></script>
-````
-
-Use the <prox-icon> element:
-
-````html
-<!-- Basic icon -->
-<prox-icon name="lightbulb"></prox-icon>
-
-<!-- Solid variant -->
-<prox-icon type="solid" name="lightbulb"></prox-icon>
-
-<!-- Brand logo with customization -->
-<prox-icon type="logo" name="github" size="lg" color="purple" animation="spin"></prox-icon>
-````
-
-### Web Component Attributes
-
-The `<prox-icon>` Web Component supports the following attributes:
-
-| **Attribute** | **Values** | **Description** |
-|---------------|------------|-----------------|
-| `type`        | `regular`, `solid`, `outline`, `logo`, `duotone` | Icon style variant |
-| `name`        | e.g., `lightbulb`, `github`, `proxy` | Icon name (see gallery for full list) |
-| `color`       | e.g., `blue`, `red`, `#FF5733`, `rgb(0,0,0)` | Icon color |
-| `size`        | `xs`, `sm`, `md`, `lg`, `xl`, or `40px` | Icon size (relative or absolute) |
-| `rotate`      | `90`, `180`, `270` | Rotate icon in degrees |
-| `flip`        | `horizontal`, `vertical` | Flip icon orientation |
-| `border`      | `square`, `circle` | Add a border shape around the icon |
-| `animation`   | `spin`, `tada`, `pulse`, `bounce` | Apply an animation effect |
-| `pull`        | `left`, `right` | Float icon to the left or right |
-
-### Using in Frameworks
-
-ProXIcons integrates seamlessly with popular frameworks:
-
-#### React:
-
-````jsx
-import 'proxicons';
-function App() {
-  return <i className="px px-lightbulb px-lg"></i>;
+```css
+.idea {
+  color: #6141ad;
+  font-size: 1.5rem;
 }
-````
 
-#### Vue:
+@media (prefers-reduced-motion: reduce) {
+  .px.px-spin { animation: none; }
+}
+```
 
-````vue
-<template>
-  <prox-icon name="lightbulb" type="solid" size="lg" color="blue"></prox-icon>
-</template>
-<script>
-import 'proxicons';
-</script>
-````
+### React
 
-#### Angular:
+After importing the CSS once, use `className` for the same two classes.
 
-````html
-<prox-icon name="lightbulb" type="outline" size="md"></prox-icon>
-````
+```jsx
+function SearchButton({ onSearch }) {
+  return (
+    <button type="button" aria-label="Search" onClick={onSearch}>
+      <i className="px px-search" aria-hidden="true" />
+    </button>
+  );
+}
+```
 
-Ensure the script is included in `angular.json`
+### Vue and Angular
 
+Use the same HTML classes in Vue and Angular templates. Load the stylesheet
+once in the Vue app entry point or add
+`node_modules/proxicons/css/proxicons.min.css` to the Angular project's global
+`styles` array. The regular, solid and logo examples above work without a
+custom element.
 
-## Icon Customizer (Comming Sooon) 
+### Mobile and standalone SVGs
 
-#### Try our Interactive Icon Customizer to preview and generate icons in real-time:
+On a mobile web page, copy [px-search.svg](svg/regular/px-search.svg)
+to `/icons/` and size the touch target separately from the artwork.
 
-- Visit ProXIcons Customizer.
+```html
+<button type="button" aria-label="Search" style="min-width: 44px; min-height: 44px">
+  <img src="/icons/px-search.svg" alt="" width="24" height="24">
+</button>
+```
 
-- Adjust colors, sizes, styles, and animations.
+The button supplies the name, so the image has empty alt text. For a standalone
+image that conveys information, use meaningful alt text. In a native app,
+import the SVG through the platform's vector asset tools and label the control
+using its accessibility API.
 
-- Download customized icons as SVG, PNG, or code snippets.
+## Frequently asked questions
 
+**Why does a square appear instead of the icon?**
 
-## ProXIcons Icon Preview
+Check that both the stylesheet and the font loaded in your browser's Network
+panel. For a self-hosted copy, verify the relative path to `../fonts/`.
 
-Here’s a quick look at some beautiful, pixel-perfect icons from **ProXIcons**
+**Why is a solid icon or logo missing?**
 
-| **Icon Name** | **Preview** | **Variants Available** |
-|---------------|-------------|-------------------------|
-| `lightbulb`   | `<prox-icon name="lightbulb">` | Regular, Solid, Outline |
-| `github`      | `<prox-icon name="github">`    | Logo, Solid |
-| `proxy`       | `<prox-icon name="proxy">`     | Regular, Outline, Duotone |
-| `cloud`       | `<prox-icon name="cloud">`     | Regular, Solid, Outline |
+Keep the base `px` class. For a filled bulb, use `px pxs-bulb`. For a logo,
+use the `pxl-` prefix and check the [logos directory](svg/logos/).
 
-> Browse the Full Icon Gallery to explore all 1500+ icons with searchable filters.
+**Do I need to register a custom element?**
 
-Visit the [Full Icon Gallery](https://codepen.io/Prog-Kanishk-Raj/pen/ByaXdmq) to explore 50 sample icons.
+No. The font examples use CSS alone. The 1.4.4 JavaScript bundle registers
+`box-icon` and requests a different set of SVG paths. For the artwork shipped
+here, use the stylesheet or link directly to the SVG files.
 
 
 ## Contributing
@@ -241,7 +212,7 @@ npm install
 4. Make changes and test locally:
 
 ````bash
-npm run dev
+npm start
 ````
 
 5. Submit a pull request with a clear description.
@@ -296,7 +267,7 @@ npm install
 3. Run the development server:
 
 ````bash
-npm run dev
+npm start
 ````
 
 4. Build for production:
@@ -307,11 +278,8 @@ npm run build
 
 ### Available Scripts
 
-- npm run dev: Start the development server with hot reloading.
-- npm run build: Generate minified CSS and JS bundles.
-- npm run test: Run unit tests with Jest.
-- npm run lint: Check code style with ESLint.
-- npm run svgo: Optimize SVG icons
+- `npm start` starts the webpack development server.
+- `npm run build` builds the JavaScript bundle.
 
 
 ## Community & Support
